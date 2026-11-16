@@ -14,6 +14,11 @@ function easeOut(u) {
     return 1 - Math.pow(1 - u, 3);
 }
 
+// very fast at start, long precise settle (like --sharp in style.css)
+function sharp(u) {
+    return 1 - Math.pow(1 - u, 4);
+}
+
 function lerp(a, b, u) {
     return a + (b - a) * u;
 }
@@ -79,7 +84,7 @@ function moveCamera(target, duration) {
 function stepCamera(dt) {
     if (cameraMove === null) return;
     cameraMove.elapsed = Math.min(cameraMove.duration, cameraMove.elapsed + dt);
-    const u = easeOut(cameraMove.elapsed / cameraMove.duration);
+    const u = sharp(cameraMove.elapsed / cameraMove.duration);
 
     worldCamera.x     = lerp(cameraMove.from.x,     cameraMove.to.x,     u);
     worldCamera.y     = lerp(cameraMove.from.y,     cameraMove.to.y,     u);

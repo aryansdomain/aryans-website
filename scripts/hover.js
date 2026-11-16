@@ -1,6 +1,6 @@
 // ------------------------ SETTINGS ------------------------
 
-const SUBBOX_HOVER_TIME = 300; // time hover glow takes to fade in or out (same as box-shadow transition in style.css)
+const SUBBOX_HOVER_TIME = 200; // time hover glow takes to fade in or out (same as --hover-time in style.css)
 
 
 

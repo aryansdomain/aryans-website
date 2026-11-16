@@ -15,7 +15,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    animation: blog-in 600ms ease both;
+    animation: blog-in 400ms var(--sharp) both;
 }
 
 /* topbar over boxes */
@@ -34,7 +34,7 @@
 /* each box */
 .blog-box {
     cursor: pointer;
-    transition: opacity 400ms ease;
+    transition: opacity 250ms var(--sharp);
 }
 .blog-box:focus {
     outline: none;
@@ -52,7 +52,7 @@
     fill: var(--background);
     stroke: var(--box-border);
     stroke-width: 1;
-    transition: stroke 300ms ease;
+    transition: stroke var(--hover-time) var(--sharp);
 }
 .blog-box:hover .frame,
 .blog-box:focus-visible .frame {
@@ -62,7 +62,7 @@
 /* glow on hover */
 .blog-box .glow {
     opacity: 0;
-    transition: opacity 300ms ease;
+    transition: opacity var(--hover-time) var(--sharp);
 }
 .blog-box:hover .glow,
 .blog-box:focus-visible .glow {

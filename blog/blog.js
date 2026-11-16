@@ -1,6 +1,6 @@
 // ------------------------ SETTINGS ------------------------
 
-const TURN_TIME = 700; // time boxes take to turn
+const TURN_TIME = 550; // time boxes take to turn
 
 // LIQUID
 const LIQUID_BLUR = 1; // how far apart shapes can be and still join
@@ -14,7 +14,7 @@ const FIRST_GAP   = 56;            // space between a box and the first subbox
 const ROW_PADDING = 32;            // space between a row and the sides of the screen
 
 // SCROLLING
-const SCROLL_SMOOTH  = 80;  // bigger -> smoother, more delayed scrolling
+const SCROLL_SMOOTH  = 60;// bigger -> smoother, more delayed scrolling
 const DRAG_THRESHOLD = 5;   // how far the pointer moves before it starts dragging
 const SCROLL_PAST    = 400; // how far past the row ends the row can be scrolled
 
@@ -87,8 +87,9 @@ function lerp(a, b, t) {
     return a + (b - a) * t;
 }
 
-function easeInOut(u) {
-    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+// fast at start, long settle
+function sharp(u) {
+    return 1 - Math.pow(1 - u, 4);
 }
 
 function easeOut(u) {
@@ -328,7 +329,7 @@ function startTurn(pivot, keep, instant) {
 // do the turn
 function updateTurn(dt) {
     const t = progress(turning, dt);
-    const e = easeInOut(t);
+    const e = sharp(t);
 
     // do the turn
     camera.x     = lerp(turning.from.x,     turning.to.x,     e);

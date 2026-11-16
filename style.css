@@ -30,6 +30,10 @@
 
     --text-lens-blur: 2.5px;  /* how blurred dots are behind text (same as LENS_BLUR in oval.js) */
     --text-fade: 16px;        /* how far text fades out at the top and bottom */
+
+    /* motion */
+    --sharp: cubic-bezier(0.25, 1, 0.5, 1); /* fast start, long settle */
+    --hover-time: 200ms;                    /* hover glows and borders (same as SUBBOX_HOVER_TIME in hover.js) */
 }
 
 body {
@@ -85,8 +89,8 @@ body {
     overflow: hidden;
 
     /* draw when shown: boxes, then text */
-    --box-draw: 800ms;
-    --text-draw: 600ms;
+    --box-draw: 650ms;
+    --text-draw: 500ms;
 
     /* layout */
     --name-space: 80px;
@@ -154,7 +158,7 @@ body {
     white-space: nowrap;
     cursor: pointer;
     isolation: isolate;
-    transition: box-shadow 300ms ease;
+    transition: box-shadow var(--hover-time) var(--sharp);
 }
 .category:hover,
 .category:focus-visible {
@@ -170,7 +174,7 @@ body {
     z-index: -1;
     border: 1px solid var(--box-border);
     mask: conic-gradient(#000 var(--drawn), transparent 0);
-    transition: --drawn var(--box-draw) ease-in-out, border-color 300ms ease;
+    transition: --drawn var(--box-draw) var(--sharp), border-color var(--hover-time) var(--sharp);
 }
 #home.shown .category::before {
     --drawn: 360deg;
@@ -183,7 +187,7 @@ body {
 /* text of box */
 .category span {
     mask: linear-gradient(90deg, #000 calc(var(--written) - 10%), transparent var(--written));
-    transition: --written var(--text-draw) ease-out calc(var(--box-draw) * 0.75);
+    transition: --written var(--text-draw) var(--sharp) calc(var(--box-draw) * 0.6);
 }
 #home.shown .category span {
     --written: 110%; /* past the end */
@@ -362,7 +366,7 @@ body > #lens {
         calc(sin(var(--drift-phase) * 2turn) * var(--drift) / 2);
     animation: back-drift 3800ms linear infinite; /* same as SUSPEND_PERIOD in blob.js */
 
-    transition: --drift 400ms ease, --wind-up 300ms ease;
+    transition: --drift 300ms var(--sharp), --wind-up 250ms var(--sharp);
 }
 /* pull back and drift */
 .back-button:hover,
@@ -427,7 +431,7 @@ body > #lens {
 .text p a {
     text-decoration: none;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size 400ms ease;
+    transition: background-size 300ms var(--sharp);
 }
 .text p a:visited {
     color: LinkText; /* not purple on visited */

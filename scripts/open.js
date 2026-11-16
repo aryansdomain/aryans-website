@@ -1,6 +1,6 @@
 // ------------------------ SETTINGS ------------------------
 
-const OPEN_TIME = 700;        // time a clicked subbox's border takes to grow to the edges of the screen
+const OPEN_TIME = 600;        // time the border of a clicked subbox takes to grow to the edges of the screen
 const OPEN_BORDER_FADE = 0.7; // how far the box has grown when its border starts fading away
 
 // pages whose title comes there from the corresponding box/subbox
@@ -104,7 +104,7 @@ function openPage(from, text, labelStyle, link) {
         if (openFrame === null) return;
         if (start === null) start = now;
         const u = Math.min(1, (now - start) / OPEN_TIME);
-        const e = easeOut(u); // fast at first, slowing down
+        const e = sharp(u); // fast at first, slowing down
         place(e);
 
         // border fades away as it reaches the edges of the screen

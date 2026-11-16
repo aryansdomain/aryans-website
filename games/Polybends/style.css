@@ -176,7 +176,7 @@ body.hide-dots .rotate-dot {
     stroke: var(--box-border);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
-    transition: stroke 300ms ease;
+    transition: stroke var(--hover-time) var(--sharp);
 }
 .piece path {
     fill: color-mix(in srgb, var(--text) 8%, var(--background)); /* placed pieces are a little darker */
@@ -194,7 +194,7 @@ body.hide-dots .rotate-dot {
     stroke: var(--box-border);
     stroke-width: 1.5;
     cursor: url("rotate.png") 12 12, grab;
-    transition: stroke 300ms ease;
+    transition: stroke var(--hover-time) var(--sharp);
 }
 .rotate-dot:hover {
     stroke: var(--text);

@@ -95,7 +95,7 @@
     font: 200 1.1em var(--font-serif);
     letter-spacing: 0.05em;
     cursor: pointer;
-    transition: box-shadow 300ms ease, border-color 300ms ease;
+    transition: box-shadow var(--hover-time) var(--sharp), border-color var(--hover-time) var(--sharp);
 }
 .popup-close:hover,
 .popup-close:focus-visible {
@@ -135,7 +135,7 @@
     color: var(--home-text);
     font: inherit;
     text-align: center;
-    transition: box-shadow 300ms ease, border-color 300ms ease;
+    transition: box-shadow var(--hover-time) var(--sharp), border-color var(--hover-time) var(--sharp);
 }
 .number-input:focus-visible {
     outline: none;
@@ -155,7 +155,7 @@
     border-radius: 12px;
     background: none;
     cursor: pointer;
-    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 300ms ease;
+    transition: background-color 150ms var(--sharp), border-color 150ms var(--sharp), box-shadow var(--hover-time) var(--sharp);
 }
 .toggle::after { /* knob */
     content: "";
@@ -166,7 +166,7 @@
     height: 16px;
     border-radius: 50%;
     background: var(--home-border);
-    transition: transform 200ms ease, background-color 200ms ease;
+    transition: transform 150ms var(--sharp), background-color 150ms var(--sharp);
 }
 .toggle[aria-checked="true"] {
     border-color: var(--home-text);
