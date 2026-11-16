@@ -23,8 +23,8 @@ const SCROLL_PAST    = 400; // how far past the row ends the row can be scrolled
 // ------------------------ ENTRIES ------------------------
 
 const entries = [
-    { title: "Poly x Trig = Linear?", date: "2025-02-18", link: "Poly x Trig = Linear/" },
-    { title: "An Insightful Problem", date: "2026-10-26", link: "An Insightful Problem/" }
+    { title: "Poly x Trig = Linear?", date: "2025-02-18", link: "2025-02-poly-trig-linear/"   },
+    { title: "An Insightful Problem", date: "2026-10-26", link: "2026-10-insightful-problem/" }
 ];
 
 // title of each entry moves to the top of the page
