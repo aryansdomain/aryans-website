@@ -1,8 +1,8 @@
 // ------------------------ SETTINGS ------------------------
 
-const EXTEND_TIME  = 520; // time subboxes take to come out of  their box
-const RETRACT_TIME = 400; // time subboxes take to go back into their box
-const LABEL_TIME   = 250; // time labels take to fade in or out
+const EXTEND_TIME  = 600; // time subboxes take to come out of  their box
+const RETRACT_TIME = 460; // time subboxes take to go back into their box
+const LABEL_TIME   = 290; // time labels take to fade in or out
 
 const EXTEND_BOX_AT   = 0.4; // fraction of extending time at which the blob has become a rectangle
 const RETRACT_BLOB_AT = 0.9; // fraction of retracting time at which the subbox has become a blob

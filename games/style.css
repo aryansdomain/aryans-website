@@ -155,7 +155,7 @@
     border-radius: 12px;
     background: none;
     cursor: pointer;
-    transition: background-color 150ms var(--sharp), border-color 150ms var(--sharp), box-shadow var(--hover-time) var(--sharp);
+    transition: background-color 200ms var(--sharp), border-color 200ms var(--sharp), box-shadow var(--hover-time) var(--sharp);
 }
 .toggle::after { /* knob */
     content: "";
@@ -166,7 +166,7 @@
     height: 16px;
     border-radius: 50%;
     background: var(--home-border);
-    transition: transform 150ms var(--sharp), background-color 150ms var(--sharp);
+    transition: transform 200ms var(--sharp), background-color 200ms var(--sharp);
 }
 .toggle[aria-checked="true"] {
     border-color: var(--home-text);

@@ -2,12 +2,12 @@
 
 const LAP_TIME = 15000;         // time ring takes to turn all the way around, at starting speed
 const FIRST_START_TIME = 3000;  // time ring takes to speed up the first time
-const        START_TIME = 500;  // time ring takes to speed up
-const         STOP_TIME = 650;  // time ring takes to slow down
+const        START_TIME = 580;  // time ring takes to speed up
+const         STOP_TIME = 750;  // time ring takes to slow down
 
-const SIDE_TURN_MIN_TIME = 520; // time ring takes to turn a box to the side when it's already close
-const SIDE_TURN_MAX_TIME = 520; // time ring takes to turn a box to the side from half a turn away
-const SIDE_TURN_EASE = 4;      // how hard the turn eases out
+const SIDE_TURN_MIN_TIME = 600; // time ring takes to turn a box to the side when it's already close
+const SIDE_TURN_MAX_TIME = 600; // time ring takes to turn a box to the side from half a turn away
+const SIDE_TURN_EASE = 4;       // how hard the turn eases out
 
 const CLOCKWISE = true; // which way the ring turns
 
