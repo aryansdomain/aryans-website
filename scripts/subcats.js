@@ -22,7 +22,7 @@ const boxLinks = { blog: "blog/", about: "about/" };
 
 // pages subcategories open
 const subcatLinks = {
-    writing: { "Short Stories": "writing/Short Stories/", "Poetry": "writing/Poetry/" },
+    writing: { "Short Stories": "writing/Short_Stories/", "Poetry": "writing/Poetry/" },
     projects: { "IGCSE IDE": "projects/IGCSE_IDE/" },
     games: { "Wörtel": "games/Wörtel/", "Polybends": "games/Polybends/" }
 };
