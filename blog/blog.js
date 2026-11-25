@@ -1,6 +1,6 @@
 // ------------------------ SETTINGS ------------------------
 
-const TURN_TIME = 550; // time boxes take to turn
+const TURN_TIME = 640; // time boxes take to turn
 
 // LIQUID
 const LIQUID_BLUR = 1; // how far apart shapes can be and still join
@@ -14,7 +14,7 @@ const FIRST_GAP   = 56;            // space between a box and the first subbox
 const ROW_PADDING = 32;            // space between a row and the sides of the screen
 
 // SCROLLING
-const SCROLL_SMOOTH  = 60;// bigger -> smoother, more delayed scrolling
+const SCROLL_SMOOTH  = 70;  // bigger -> smoother, more delayed scrolling
 const DRAG_THRESHOLD = 5;   // how far the pointer moves before it starts dragging
 const SCROLL_PAST    = 400; // how far past the row ends the row can be scrolled
 
@@ -23,8 +23,9 @@ const SCROLL_PAST    = 400; // how far past the row ends the row can be scrolled
 // ------------------------ ENTRIES ------------------------
 
 const entries = [
-    { title: "Poly x Trig = Linear?", date: "2025-02-18", link: "2025-02-poly-trig-linear/"   },
-    { title: "An Insightful Problem", date: "2026-10-26", link: "2026-10-insightful-problem/" }
+    { title: "Poly x Trig = Linear?",  date: "2025-02-18", link: "2025-02-poly-trig-linear/"   },
+    { title: "An Insightful Problem",  date: "2026-10-26", link: "2026-10-insightful-problem/" },
+    { title: "Sandboxes and Forests",  date: "2026-11-25", link: "2026-11-sandboxes-forests/"  }
 ];
 
 // title of each entry moves to the top of the page

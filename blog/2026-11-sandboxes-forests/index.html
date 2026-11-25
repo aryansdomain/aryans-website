@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Singhal - Sandboxes and Forests</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- MathJax for LaTeX -->
+    <script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <!-- dots wandering background -->
+    <canvas id="dots" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+        <div class="topbar-leading">
+            <a class="back-button" href="../" aria-label="Back"></a>
+        </div>
+        <h1 class="topbar-title">Sandboxes and Forests</h1>
+        <p class="topbar-date">Nov 25, 2026</p>
+    </header>
+
+    <main class="text">
+        <h3>Introduction</h3>
+
+        <p>More than two weeks ago I took the Regional Math Olympiad (RMO), the second stage of <a href="https://olympiads.hbcse.tifr.res.in/mathematical-olympiad-2026-2027/" target="_blank" rel="noopener">India's math olympiad program</a> and the first invitational one. It consists of six proof-based questions and a time limit of three hours.</p>
+
+        <p>The exam usually has mostly geometry and number theory problems, about two of each every year. I would say that in competition math, geometry is my worst subject and number theory is my second worst (A > C > N > G currently), so I found the RMO pretty hard!</p>
+
+        <p>The questions in the contest are different from any math I've done before, whether that's other olympiad math or anything else. Since I was taking the RMO for the first time, I had to get used to a new problem-solving mindset during the week-ish I prepared for it (way too little time to ever receive a substantiative score).</p>
+
+        <p>Here I'll discuss some of my thoughts about how two categories of math differ:</p>
+        <ul>
+            <li>my brief experience of introductory olympiad proof-based math (like in the RMO)</li>
+            <li>exploratory, proof-based math I've done at PROMYS and through research</li>
+        </ul>
+
+        <p>I haven't thought about the claims made in this post, so they are not developed or refined. Take these observations with a pinch of salt!</p>
+
+        <p>Oh, and also, this post is not meant to express any sort of opinion on these different categories, just merely some things I've noticed.</p>
+
+
+        <h3>1. Intuition</h3>
+
+        <p>In the RMO, solutions to some problems rely on pretty much one key insight or revelation that makes everything fall into place after. In my opinion, such an insight may seem initally unmotivated, and relies less on intuition and more on experience. And the difference between an easy problem and a difficult one is how much time it takes or how hard it is to recognize that insight.</p>
+
+        <p>A good example is Problem 2 from the <a href="https://ioqm.in/rmo2026/" target="_blank" rel="noopener">2026 RMO</a>, the one I just took, where that problem was the only one I solved during the test.</p>
+        
+        <p>If you want, try to solve it yourself! It's a nice, interesting, and short problem, but solutions I've seen just give the construction needed to answer it and don't motivate how you could reach it. I don't blame them of course, that's not the point of a polished solution, but I think the process of discovering such a construction is more engaging and instructive than just giving it. After all, that's the difficult part of the problem!</p>
+
+        <p>I did manage to solve the problem during the test (in an hour, then I spent the other two failing the geometry problems through fruitless angle chasing), but I found that most of the challenge came from experimenting with different configurations and trying smaller examples until I found a useful pattern. Why that pattern works, the reason behind a zigzag (the arrangment of numbers that satisfies the problem's requirements) of all things I never did find out... I probably should soon.</p>
+
+        <p>My point: knowing why a solution works and knowing how to think to come up with it are different, and I think the latter is often benefited heavily (and perhaps solely) by experience and familiarity with similar problems and techniques, as opposed to merely intuition developed from the problem itself.</p>
+
+        <p>Whereas something like what we did at PROMYS is different and more exploratory. For example, one week we were focused on quadratic residues, eventually building into quadratic reciprocity. I don't want to spoil too much, but we were assigned a partner and a prime \(p\), and needed to find with that partner the results of \(\left(\frac{p}{2}\right)\), \(\left(\frac{p}{3}\right)\), and so on up to some end prime.</p>
+
+        <p>These values helped verify (and even create) conjectures, investigate cases, and eventually played a role in developing and proving more general results! Our investigations were directed by what we had already discovered, we didn't need to try and find a clever trick, given little, to solve a problem.</p>
+
+        <p>This is the main difference I have noticed: in exploratory math, the process of wandering through the forest of math is exactly that: wandering, gradual and fluid. Solving olympiad math problems is not unlike digging in a sandbox: you're given tools and an open space and asked to find treasure, but do you know where to dig first? You might develop clues about where to look from past sandboxes, but it is usually difficult for one to tell which clues are fruitful until you have already found something.</p>
+
+        <p>To reiterate, I don't want to label or categorize these two types of math as being only what I've described them to be; nothing in the real world is black and white like that. Of course exploratory math can involve sudden flashes of insight (I've experienced this more times than I can count, and I always love the feeling), and plenty of olympiad problems involve systematic and logical reasoning. From my limited experience, though, the two seem to emphasize different kinds of mathematical intuition.</p>
+
+
+        <h3>2. The Destination</h3>
+
+        <p>I'm sure you've heard the phrase "the journey is more important than the destination". I talk about this in this section. Olympiad math, again not unlike a sandbox, is isolated. Once you find that treasure, you have nowhere else to go. Whereas research math is very open-ended! Once you solve a problem you've been looking at, it's usually pretty easy to formulate additional generalizations and conjectures. There's always a new tree to climb in the forest!</p>
+
+        <p>For example, in competitions like the RMO, you must prove what you've been given: you generally cannot change the question assigned to you, even if you discover something more interesting along the way! An observation that may be mathematically striking is rendered practically useless in competition math.</p>
+        
+        <p>However, something that was heavily encouraged at PROMYS was going beyond the questions on the problem sets: generally, solving the problems wasn't enough, and students were expected to make conjectures for possible extensions or ways to explore. (I use the word "expected" here for the lack of a better one: I and my peers were excited and happy about going beyond the problems, so it generally went without saying that we were expected to.)</p>
+
+        <p>Another related thing, different in the two settings, is how people give discoveries importance. In olympiad math, contestants consider theorems in their toolkits or observations about the problem more if they bring the contestants to the solution or proof. However, in exploratory math, discoveries are weighed more objectively: because it is more open-ended, many branches can spawn from one investigation, and each observation can be the start of a new one!</p>
+
+
+        <h3>3. Time and Freedom</h3>
+
+        <p>This is possibly the least vague and strongest argument here, but the most obvious (and from my perspective, the easiest to write). I would think that the difference between the time given in the two types of math has a significant effect on not only students' performances while doing math, but their attitudes towards math in general.</p>
+
+        <p>In an olympiad, every step you take (every move you make...), every possible direction you explore from the given problem, comes with an opportunity cost (shoutout to my economics teacher): five minutes spent on a problem is five minutes you could have been working on the other ones.</p>
+
+        <p>For this reason I would imagine that students who pursue competition math are trained to extract the most valuable bits of information from a problem, and usually have sharp intuitions that can determine whether an observation is worth attacking. This is of course a very good thing, but exploratory math can provide a different perspective.</p>
+
+        <p>However, in research-based and open mathematics, the problems usually are harder and have more complicated proof structures, along with other attributes. So exploring branches of a problem's tree that don't have much fruit on them can still be fruitful, because the act of exploration helps you understand the problem better!</p>
+
+        <p>I'll give you an example. Around January, my school took a field trip that involved an almost eleven-hour bus ride! Devices weren't allowed on the trip, so I got out my notebook and wrote down the first thing I could think of: the Collatz Conjecture. Yes, the Collatz Conjecture, the infamously hard problem that I had been fascinated ever since I discovered it many years ago. I spent almost all of that bus ride just thinking about the problem, naively thinking I was the one who was going to solve it!</p>
+
+        <p>I tried several approaches, one of them being to prove that every integer \(n > 1\) must have a strictly smaller integer in its corresponding Collatz orbit by looking at \(n \pmod 4\). I proved this case for \(n \equiv 0, 1, 2 \pmod 4\), but I couldn't for \(n \equiv 3 \pmod 4\). Then I tried splitting that into residues of 3 and 7 modulo 8. I then split those residues again, tried to establish a descent, and so on.</p>
+
+        <p>Obviously this didn't work, and I was no closer to proving the conjecture than when I started, But this exploration gave me a slight understanding of what made the problem harder. Every time I tried to eliminate an uncooperative class of integers, I seemed to create even more! Even though my attempts were unsuccessful, the process of discovering why they were unsuccessful taught me about the problem.</p>
+
+        <p>I believe this is one of the biggest advantages of having the freedom to explore mathematics without a fixed time limit or an easy goal. In olympiad math, spending hours, exhausting your time limit to chase an approach that eventually yields nothing is usually a poor use of time. But in exploratory math, it can be useful, because understanding why you failed can be as or more instructive than finding a solution.</p>
+
+
+        <h3>Conclusion</h3>
+
+        <p>Like I said in the introduction, all of these observations come from my very limited experience with research-based and olympiad mathematics. I am sure that as I grow, solve more problems and explore more math, these opinions will change or evolve. The differences above are far from true as I have stated them, and I would imagine that there is so much more overlap between the two types of math than what I've seen already. There's so much left to explore.</p>
+
+        <p>Still, I think it is very interesting that the same subject can present itself as so different, training different skills and encouraging different attitudes and mindsets, in varying contexts. The RMO exposed me to a different kind of problem-solving that I have not seen before, and despite not performance as well as I would have liked, I enjoyed the experience of adapting to it.</p>
+
+        <p>A thought that occured to me while writing this: perhaps in the future one can try to contribute to this issue by finding a way to merge the two types of math. Maybe create an olympiad or competition that grades students by how far they can explore in that mathematical forest given a starting direction to wander in!</p>
+    </main>
+
+    <!-- lens blur around screen edges -->
+    <div id="lens" aria-hidden="true">
+        <div></div>
+        <div></div>
+    </div>
+
+    <script src="../../scripts/utils.js"></script>
+    <script src="../../scripts/oval.js"></script>
+    <script src="../../scripts/dots.js"></script>
+    <script src="../../scripts/back.js"></script>
+    <script>
+        showDots(0);
+        placeLensBlur(document.getElementById("lens"));
+    </script>
+</body>
+</html>
