@@ -1,0 +1,320 @@
+/* line between topbar and game */
+.topbar {
+    padding-bottom: calc(0.6 * var(--title-top) + 8px);
+    border-bottom: 1px solid var(--home-border);
+}
+
+/* undo, redo buttons */
+.canvas-tools {
+    position: absolute;
+    top: 8px;
+    right: clamp(8px, 3vw, 28px);
+    z-index: 1; /* over canvas */
+    display: flex;
+    gap: clamp(4px, 2vw, 16px); /* space between buttons */
+}
+.canvas-tool {
+    padding: 0.7em 0.6em;
+    border: 0;
+    background: none;
+    color: var(--home-border);
+    font: 200 clamp(15px, 4.2vw, 20px) var(--font-serif);
+    line-height: normal;
+    cursor: pointer;
+}
+.canvas-tool:hover,
+.canvas-tool:focus-visible {
+    outline: none;
+    color: var(--home-text);
+}
+.canvas-tool:disabled {
+    color: var(--home-border);
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* max area a */
+.area-limit {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1; /* over canvas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px; /* space between label and slider */
+}
+.area-label {
+    color: var(--text);
+    font: clamp(16px, 4.2vw, 20px) var(--font-sans);
+    white-space: nowrap;
+}
+.area-best { /* best a for this shape */
+    margin: 0;
+    color: var(--muted);
+    font: clamp(12px, 3.2vw, 14px) var(--font-sans);
+}
+.area-best:empty {
+    display: none;
+}
+/* slider */
+.area-slider {
+    width: clamp(140px, 20vw, 220px);
+    margin: 0;
+    accent-color: var(--text);
+    cursor: pointer;
+}
+.area-slider:disabled {
+    cursor: default;
+}
+.area-limit:has(.area-slider:disabled) {
+    opacity: 0.4;
+}
+
+/* game area */
+.game {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    margin-top: clamp(4px, 1.5dvh, 16px); /* space between topbar and game */
+}
+
+/* canvas */
+.canvas {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    touch-action: none;
+}
+
+@media (max-width: 700px) {
+    .game {
+        flex-direction: column;
+    }
+    .canvas {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+    .area-limit {
+        position: static;
+        transform: none;
+        margin: 4px auto 16px;
+    }
+}
+
+/* shape being eaten */
+.shape {
+    fill: color-mix(in srgb, var(--text) 8%, var(--background));
+    stroke: var(--box-border);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    cursor: grab;
+}
+.wet {
+    fill: color-mix(in srgb, var(--liquid) 45%, var(--background));
+    pointer-events: none;
+}
+.dry {
+    fill: color-mix(in srgb, var(--text) 8%, var(--background));
+    pointer-events: none;
+}
+.border {
+    fill: none;
+    stroke: var(--box-border);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+.exposed { /* sides left by bites */
+    stroke: #d93025;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+.exposed.blocking { /* side that stops the shape from turning further */
+    stroke-width: 4;
+}
+
+/* tank of liquid below the shape */
+.tank-liquid {
+    fill: var(--liquid);
+}
+.tank-walls {
+    fill: none;
+    stroke: var(--box-border);
+    stroke-width: 2;
+}
+.canvas.turning,
+.canvas.turning * { /* keep grabbing cursor while turning */
+    cursor: grabbing;
+}
+
+/* buttons to pick a shape */
+.shape-buttons {
+    position: absolute;
+    top: 8px;
+    left: clamp(32px, 12vw, 112px);
+    z-index: 1; /* over canvas */
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(4px, 1vw, 8px); /* space between buttons */
+    max-width: 50%;
+}
+.shape-button {
+    width: clamp(32px, 8vw, 40px);
+    height: clamp(32px, 8vw, 40px);
+    padding: 6px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.shape-button-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.shape-button-picture path {
+    fill: none;
+    stroke: var(--home-border);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    transition: stroke var(--hover-time) var(--sharp);
+}
+.shape-button:hover path,
+.shape-button:focus-visible path {
+    stroke: var(--home-text);
+}
+.shape-button:focus-visible {
+    outline: none;
+}
+.shape-button[aria-pressed="true"] path { /* shape being eaten */
+    stroke: var(--text);
+    stroke-width: 2.5;
+}
+
+/* custom shape */
+.shape-item {
+    position: relative;
+    display: inline-flex;
+}
+.shape-remove {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--home-border);
+    font-size: 10px;
+    line-height: 16px;
+    cursor: pointer;
+}
+.shape-remove:hover,
+.shape-remove:focus-visible {
+    outline: none;
+    color: var(--home-text);
+}
+
+/* add button */
+.shape-add {
+    width: clamp(32px, 8vw, 40px);
+    height: clamp(32px, 8vw, 40px);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--home-border);
+    font: 200 clamp(15px, 4.2vw, 20px) var(--font-serif);
+    cursor: pointer;
+}
+.shape-add:hover,
+.shape-add:focus-visible {
+    outline: none;
+    color: var(--home-text);
+}
+
+/* the design a shape popup */
+.designer {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    margin-top: 12px;
+    border: 1px solid var(--home-border);
+    touch-action: none;
+    cursor: crosshair;
+}
+.designer-grid {
+    fill: none;
+    stroke: color-mix(in srgb, var(--text) 10%, transparent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+.designer-shape {
+    fill: color-mix(in srgb, var(--text) 8%, var(--background));
+    stroke: var(--box-border);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+.designer-dot {
+    fill: var(--background);
+    stroke: var(--text);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    cursor: grab;
+}
+.designer-dot.inside {
+    opacity: 0.35;
+}
+.designer-dot.selected { /* point whose coordinates are shown */
+    fill: var(--text);
+}
+
+/* coordinates of the selected point */
+.point-fields {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+}
+.point-fields[hidden] {
+    display: none;
+}
+.point-fields label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 1.05em var(--font-sans);
+}
+/* liquid color setting */
+.color-input {
+    flex-shrink: 0;
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    border: 1px solid var(--home-border);
+    background: none;
+    cursor: pointer;
+}
+.color-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.color-input::-webkit-color-swatch {
+    border: 0;
+}
+.color-input::-moz-color-swatch {
+    border: 0;
+}
+
+#add-shape:disabled {
+    opacity: 0.4;
+    cursor: default;
+}

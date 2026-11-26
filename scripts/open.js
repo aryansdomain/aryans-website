@@ -4,7 +4,7 @@ const OPEN_TIME = 700;        // time the border of a clicked subbox takes to gr
 const OPEN_BORDER_FADE = 0.7; // how far the box has grown when its border starts fading away
 
 // pages whose title comes there from the corresponding box/subbox
-const titlePages = ["about/", "blog/", "writing/Short_Stories/", "writing/Poetry/", "projects/IGCSE_IDE/", "games/Wörtel/", "games/Polybends/"];
+const titlePages = ["about/", "blog/", "writing/Short_Stories/", "writing/Poetry/", "projects/IGCSE_IDE/", "games/Wörtel/", "games/Polybends/", "games/The_Dip-and-Bite_Game/"];
 
 function titleSpot() {
     const titleTop   = clamp(8,  40,   0.04  * window.innerHeight); // --title-top

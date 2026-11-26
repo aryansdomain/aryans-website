@@ -14,7 +14,7 @@ const MIN_FIRST_SUBBOX_GAP = 16; // smallest that space shrinks to in emergencie
 const subcats = {
     writing: ["Short Stories", "Poetry"],
     projects: ["IGCSE IDE"],
-    games: ["Wörtel", "Polybends"]
+    games: ["Wörtel", "Polybends", "The Dip-and-Bite Game"]
 };
 
 // boxes with no subcategories open directly
@@ -24,7 +24,7 @@ const boxLinks = { blog: "blog/", about: "about/" };
 const subcatLinks = {
     writing: { "Short Stories": "writing/Short_Stories/", "Poetry": "writing/Poetry/" },
     projects: { "IGCSE IDE": "projects/IGCSE_IDE/" },
-    games: { "Wörtel": "games/Wörtel/", "Polybends": "games/Polybends/" }
+    games: { "Wörtel": "games/Wörtel/", "Polybends": "games/Polybends/", "The Dip-and-Bite Game": "games/The_Dip-and-Bite_Game/" }
 };
 
 function getSubcats(box) {

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Singhal - The Dip-and-Bite Game</title>
+    <meta name="description" content="The Dip-and-Bite Game, a game by Aryan Singhal. Try to eat the whole shape by dipping and/or biting it!">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MathJax for LaTeX -->
+    <script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-leading">
+            <a class="back-button" href="../../" data-back="history" aria-label="Back"></a>
+        </div>
+        <h1 class="topbar-title">The Dip-and-Bite Game</h1>
+        <div class="topbar-trailing">
+            <button class="settings-button" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+            <button class="help-button" aria-label="How to Play"><i class="fa-solid fa-question"></i></button>
+        </div>
+    </header>
+
+    <main class="game">
+        <!-- where the main shape is -->
+        <svg id="canvas" class="canvas"></svg>
+
+        <!-- a button for each shape -->
+        <div id="shape-buttons" class="shape-buttons"></div>
+
+        <!-- undo, redo buttons -->
+        <div class="canvas-tools">
+            <button id="undo"  class="canvas-tool" aria-label="Undo" disabled><i class="fa-solid fa-rotate-left"></i></button>
+            <button id="redo"  class="canvas-tool" aria-label="Redo" disabled><i class="fa-solid fa-rotate-right"></i></button>        </div>
+
+        <!-- area a -->
+        <div class="area-limit">
+            <label for="area-slider" class="area-label"><i>a</i> = <span id="area-value"></span></label>
+            <input id="area-slider" class="area-slider" type="range">
+            <p id="area-best" class="area-best"></p>
+        </div>
+    </main>
+
+    <!-- how to play popup -->
+    <div id="help" class="popup" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="help-title">
+            <h2 id="help-title" class="popup-title">How to Play</h2>
+
+            <p>In the Dip-and-Bite game, you try to eat a shape by dipping it in a mysterious liquid and eating only the dipped parts.</p>
+
+            <p>Pick a shape with the buttons in the top left, and set the most area \(a\) you can dip with the slider. You can also make your own shape by clicking the add button.</p>
+
+            <ul>
+                <li>Drag the shape around to turn it.</li>
+                <li>Drag it straight down to dip it, and you can dip at most area \(a\).</li>
+                <li>Double-click it to bite the dipped part.</li>
+                <li>Undo and redo with the buttons in the top right, or Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z, respectively.</li>
+            </ul>
+
+            <p>When you bite, a red side shows where the filling of the shape is exposed. A red side can never face down, or the filling would spill out.</p>
+
+            <p>Can you eat the whole shape with the lowest value of \(a\)?</p>
+
+            <button class="popup-close">Play</button>
+        </div>
+    </div>
+
+    <!-- settings popup -->
+    <div id="settings" class="popup" hidden>
+        <div class="popup-box settings-box" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <h2 id="settings-title" class="popup-title">Settings</h2>
+
+            <div class="setting">
+                <label for="snap">
+                    Snap Rotation
+                    <span class="setting-note">Turn in steps of this many degrees, \(0\) to turn freely</span>
+                </label>
+                <input id="snap" class="number-input" type="number" min="0" max="180" step="1" value="0">
+            </div>
+
+            <div class="setting">
+                <label for="liquid">Liquid Color</label>
+                <input id="liquid" class="color-input" type="color">
+            </div>
+
+            <button class="popup-close">Done</button>
+        </div>
+    </div>
+
+    <!-- make your own shape popup -->
+    <div id="new-shape" class="popup" hidden>
+        <div class="popup-box settings-box" role="dialog" aria-modal="true" aria-labelledby="new-shape-title">
+            <h2 id="new-shape-title" class="popup-title">New Shape</h2>
+
+            <svg id="designer" class="designer" viewBox="-1 -1 2 2" role="img" aria-label="Shape being made"></svg>
+
+            <!-- coordinates of selected point -->
+            <div id="point-fields" class="point-fields" hidden>
+                <label><i>x</i> <input id="point-x" class="number-input" type="number" step="any"></label>
+                <label><i>y</i> <input id="point-y" class="number-input" type="number" step="any"></label>
+            </div>
+
+            <button id="add-shape" class="popup-close" disabled>Add</button>
+        </div>
+    </div>
+
+    <script src="../../scripts/back.js"></script>
+    <script src="../popups.js"></script>
+    <script src="settings.js"></script>
+    <script src="shapes.js"></script>
+    <script src="bites.js"></script>
+    <script src="canvas.js"></script>
+    <script src="history.js"></script>
+    <script src="designer.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
