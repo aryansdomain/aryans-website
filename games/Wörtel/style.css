@@ -9,15 +9,21 @@
     --white: #ffffff;
 
     /* sizes, shrink on small screens */
-    --title-grid-gap:    clamp(10px, 3dvh,  30px); /* space between topbar and grid */
-    --tile-size: min(62px, calc((100vw - 40px) / 5), calc((100dvh - var(--title-top) - 3 * var(--key-height) - var(--keyboard-bottom) - var(--title-grid-gap) - var(--grid-keyboard-gap) - 110px) / 6)); /* height of tiles in grid */
-    --grid-keyboard-gap: clamp(6px, 2dvh,  15px ); /* space between grid and keyboard */
-    --key-height:        clamp(36px, 7dvh,  58px ); /* height of each key */
-    --keyboard-bottom:   clamp(8px,  5dvh,  60px ); /* space under keyboard */
+    --title-grid-gap:    clamp(10px, 3dvh,  30px); /* space kept for above the grid */
+    --tile-size: min(62px, calc((100vw - 40px) / 5), calc((100dvh - 1.6 * var(--title-top) - 3 * var(--key-height) - var(--keyboard-bottom) - var(--title-grid-gap) - var(--grid-keyboard-gap) - 110px) / 6)); /* height of tiles in grid */
+    --grid-keyboard-gap: clamp(6px,  2dvh, 15px ); /* space between grid and keyboard */
+    --key-height:        clamp(36px, 7dvh, 58px ); /* height of each key */
+    --keyboard-bottom:   clamp(8px,  5dvh, 60px ); /* space kept for under the keyboard */
 }
 
 body {
     font-family: 'Clear Sans', 'Helvetica Neue', Arial, Roboto, sans-serif;
+}
+
+/* line between topbar and game */
+.topbar {
+    padding-bottom: calc(0.6 * var(--title-top) + 8px);
+    border-bottom: 1px solid var(--home-border);
 }
 
 /* language */
@@ -83,7 +89,8 @@ body[data-lang="de"] .only-en {
 
 /* grid of guesses */
 #game-container {
-    padding: var(--title-grid-gap) 0 var(--grid-keyboard-gap);
+    margin-top: auto;
+    padding: 0 0 var(--grid-keyboard-gap);
     display: flex;
     justify-content: center;
 }
@@ -121,7 +128,7 @@ body[data-lang="de"] .only-en {
     width: 100%;
     max-width: 500px;
     box-sizing: border-box;
-    padding: 0 8px var(--keyboard-bottom) 8px;
+    padding: 0 8px;
     margin-bottom: auto;
     display: flex;
     flex-direction: column;
