@@ -30,7 +30,13 @@ let a = AREA_DEFAULT;
 function setA(value) {
     a = value;
     areaSlider.value = a;
-    if (document.activeElement !== areaInput) areaInput.value = Number(a.toFixed(4)); // no trailing zeros, and not while typing
+    if (document.activeElement !== areaInput) areaInput.value = Number(a.toFixed(8)); // no trailing zeros, and not while typing
+    fitAreaInput();
+}
+
+// scale box as big as number
+function fitAreaInput() {
+    areaInput.style.setProperty("--digits", Math.max(1, areaInput.value.length));
 }
 // save
 function saveA() {
@@ -43,6 +49,7 @@ areaSlider.addEventListener("input", function () {
 
 // type in a
 areaInput.addEventListener("input", function () {
+    fitAreaInput();
     const value = Number(areaInput.value);
     if (areaInput.value === "" || !Number.isFinite(value) || value < 0.01 || value > 1) return; // not in range
     setA(value);

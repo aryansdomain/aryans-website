@@ -50,6 +50,15 @@
     font: clamp(16px, 4.2vw, 20px) var(--font-sans);
     white-space: nowrap;
 }
+.area-input {
+    width: calc(var(--digits, 3) * 1ch + 0.8em + 2px);
+    appearance: textfield;
+}
+.area-input::-webkit-inner-spin-button,
+.area-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
 .area-best { /* best a for this shape */
     margin: 0;
     color: var(--muted);
