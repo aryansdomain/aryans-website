@@ -6,7 +6,7 @@ snapInput.addEventListener("input", function () {
     const angle = Number(snapInput.value);
     if (!Number.isFinite(angle) || angle < 0 || angle > 180) return; // not in range
     snapAngle = angle;
-    try { localStorage.setItem("dip_and_bite_snap_angle", snapAngle); } catch (error) {} // save
+    try { localStorage.setItem(SNAP_KEY, snapAngle); } catch (error) {} // save
 });
 snapInput.addEventListener("change", function() { snapInput.value = snapAngle; }); // reject out of range numbers
 
@@ -30,12 +30,27 @@ let a = AREA_DEFAULT;
 function setA(value) {
     a = value;
     areaSlider.value = a;
-    areaValue.textContent = Number(a.toFixed(4)); // no trailing zeros
+    if (document.activeElement !== areaInput) areaInput.value = Number(a.toFixed(4)); // no trailing zeros, and not while typing
 }
 // save
+function saveA() {
+    try { localStorage.setItem(AREA_KEY, a); } catch (error) {}
+}
 areaSlider.addEventListener("input", function () {
     setA(Number(areaSlider.value));
-    try { localStorage.setItem(AREA_KEY, a); } catch (error) {}
+    saveA();
+});
+
+// type in a
+areaInput.addEventListener("input", function () {
+    const value = Number(areaInput.value);
+    if (areaInput.value === "" || !Number.isFinite(value) || value < 0.01 || value > 1) return; // not in range
+    setA(value);
+    saveA();
+});
+areaInput.addEventListener("change", function () { // reject out of range numbers
+    areaInput.blur();
+    setA(a);
 });
 
 
@@ -44,7 +59,7 @@ areaSlider.addEventListener("input", function () {
 
 // restore settings from last time
 try {
-    const saved = Number(localStorage.getItem("dip_and_bite_snap_angle"));
+    const saved = Number(localStorage.getItem(SNAP_KEY));
     if (Number.isFinite(saved) && saved >= 0 && saved <= 180) snapAngle = saved;
 } catch (error) {}
 snapInput.value = snapAngle;

@@ -32,6 +32,7 @@ const AREA_KEY    = "dip_and_bite_area";       // key for a
 const BEST_KEY    = "dip_and_bite_best";       // key for the best a of each shape
 const CUSTOM_KEY  = "dip_and_bite_custom";     // key for shapes made in the designer
 const LIQUID_KEY  = "dip_and_bite_liquid";     // key for the liquid color
+const SNAP_KEY    = "dip_and_bite_snap_angle"; // key for snap rotation
 
 const canvas       = document.getElementById("canvas");
 const shapeButtons = document.getElementById("shape-buttons");
@@ -40,7 +41,7 @@ const redoButton   = document.getElementById("redo");
 const snapInput    = document.getElementById("snap");
 const liquidInput  = document.getElementById("liquid");
 const areaSlider   = document.getElementById("area-slider");
-const areaValue    = document.getElementById("area-value");
+const areaInput    = document.getElementById("area-input");
 const areaBest     = document.getElementById("area-best");
 const newShape     = document.getElementById("new-shape");
 const designer     = document.getElementById("designer");

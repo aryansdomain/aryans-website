@@ -9,7 +9,8 @@ function snapshot() {
         points: shape.points.slice(),
         exposed: shape.exposed.slice(),
         dry: { points: shape.dry.points.slice(), exposed: shape.dry.exposed.slice() },
-        angle: angle
+        angle: angle,
+        dipAngle: shape.dipAngle
     };
 }
 
@@ -40,6 +41,7 @@ function load(newStep) {
     shape.exposed = saved.exposed.slice();
     shape.dry = { points: saved.dry.points.slice(), exposed: saved.dry.exposed.slice() };
     angle = saved.angle;
+    shape.dipAngle = saved.dipAngle;
     depth = 0;
     drawShape();
     updateButtons();

@@ -119,7 +119,7 @@ function drawShape() {
     if (shape === null) return;
 
     // a can't change once the shape has been bitten or dipped
-    areaSlider.disabled = area(shape.points) < 1 - 1e-9 || wetArea() > 1e-9;
+    areaSlider.disabled = areaInput.disabled = area(shape.points) < 1 - 1e-9 || wetArea() > 1e-9;
 
     const rect = canvas.getBoundingClientRect();
     center = { x: rect.width / 2, y: rect.height * (0.5 - SHAPE_RAISE) };

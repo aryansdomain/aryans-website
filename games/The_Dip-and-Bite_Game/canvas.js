@@ -55,7 +55,11 @@ document.addEventListener("pointermove", function (event) {
     if (Math.hypot(dx, dy) < DRAG_DECIDE) return;
 
     if (dy > 0 && Math.abs(Math.atan2(dx, dy)) * 180 / Math.PI <= DIP_ANGLE) {
-        if (wetArea() < 1e-9) dipping = { startY: pressed.y - depth, dry: shape.dry, deepest: 0 }; // cannot dip again until the wet part is bitten
+        // dip again only at the same angle until bitten
+        if (wetArea() < 1e-9 || Math.abs(angle - shape.dipAngle) < 1e-9) {
+            shape.dipAngle = angle;
+            dipping = { startY: pressed.y - depth, dry: shape.dry, deepest: 0 };
+        }
     } else {
         turning = true;
         lastDir = pressed.dir;

@@ -39,8 +39,8 @@
 
         <!-- area a -->
         <div class="area-limit">
-            <label for="area-slider" class="area-label"><i>a</i> = <span id="area-value"></span></label>
-            <input id="area-slider" class="area-slider" type="range">
+            <label class="area-label"><i>a</i> = <input id="area-input" class="number-input" type="number" min="0.01" max="1" step="any"></label>
+            <input id="area-slider" class="area-slider" type="range" aria-label="a">
             <p id="area-best" class="area-best"></p>
         </div>
     </main>
@@ -58,10 +58,9 @@
                 <li>Drag the shape around to turn it.</li>
                 <li>Drag it straight down to dip it, and you can dip at most area \(a\).</li>
                 <li>Double-click it to bite the dipped part.</li>
-                <li>Undo and redo with the buttons in the top right, or Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z, respectively.</li>
             </ul>
 
-            <p>When you bite, a red side shows where the filling of the shape is exposed. A red side can never face down, or the filling would spill out.</p>
+            <p>When you bite, a colored side shows where the filling of the shape is exposed. A colored side can never face down, or the filling would spill out.</p>
 
             <p>Can you eat the whole shape with the lowest value of \(a\)?</p>
 

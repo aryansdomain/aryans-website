@@ -130,7 +130,7 @@
     pointer-events: none;
 }
 .exposed { /* sides left by bites */
-    stroke: #d93025;
+    stroke: var(--liquid);
     stroke-width: 2;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
