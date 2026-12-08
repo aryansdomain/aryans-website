@@ -86,6 +86,7 @@
 
 /* play/done button */
 .popup-close {
+    position: relative;
     display: block;
     margin: 20px auto 0;
     padding: 0.6em 2em;
@@ -95,13 +96,24 @@
     font: 200 1.1em var(--font-serif);
     letter-spacing: 0.05em;
     cursor: pointer;
-    transition: box-shadow var(--hover-time) var(--sharp), border-color var(--hover-time) var(--sharp);
 }
 .popup-close:hover,
 .popup-close:focus-visible {
     outline: none;
-    box-shadow: 0 0 12px var(--home-glow);
-    border-color: var(--home-text);
+}
+/* darker border drawn around on hover */
+.popup-close::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: var(--hover-border) solid var(--home-text);
+    pointer-events: none;
+    mask: conic-gradient(#000 var(--drawn), transparent 0);
+    transition: --drawn var(--hover-draw) var(--sharp);
+}
+.popup-close:not(:disabled):hover::after,
+.popup-close:focus-visible::after {
+    --drawn: 360deg;
 }
 
 /* settings popup */
@@ -135,12 +147,13 @@
     color: var(--home-text);
     font: inherit;
     text-align: center;
-    transition: box-shadow var(--hover-time) var(--sharp), border-color var(--hover-time) var(--sharp);
+
+    border-image: conic-gradient(var(--home-text) var(--drawn), var(--home-border) 0) 1;
+    transition: --drawn var(--hover-draw) var(--sharp);
 }
 .number-input:focus-visible {
     outline: none;
-    border-color: var(--home-text);
-    box-shadow: 0 0 12px var(--home-glow);
+    --drawn: 360deg;
 }
 
 /* on/off switch */
@@ -155,7 +168,20 @@
     border-radius: 12px;
     background: none;
     cursor: pointer;
-    transition: background-color 200ms var(--sharp), border-color 200ms var(--sharp), box-shadow var(--hover-time) var(--sharp);
+    transition: background-color 200ms var(--sharp), border-color 200ms var(--sharp);
+}
+.toggle::before { /* darker border drawn around when focused */
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: var(--hover-border) solid var(--home-text);
+    border-radius: 12px;
+    pointer-events: none;
+    mask: conic-gradient(#000 var(--drawn), transparent 0);
+    transition: --drawn var(--hover-draw) var(--sharp);
+}
+.toggle:focus-visible::before {
+    --drawn: 360deg;
 }
 .toggle::after { /* knob */
     content: "";
@@ -178,7 +204,6 @@
 }
 .toggle:focus-visible {
     outline: none;
-    box-shadow: 0 0 12px var(--home-glow);
 }
 .toggle:disabled {
     cursor: default;

@@ -1,6 +1,7 @@
 // ------------------------ SETTINGS ------------------------
 
-const SUBBOX_HOVER_TIME = 250; // time hover glow takes to fade in or out (same as --hover-time in style.css)
+const SUBBOX_HOVER_TIME = 400;   // time hover border takes to draw around (same as --hover-draw in style.css)
+const SUBBOX_HOVER_BORDER = 1.5; // width of the border of a subbox when hovered (same as --hover-border in style.css)
 
 
 
@@ -17,22 +18,17 @@ home.addEventListener("pointerleave", function () { hoverPointer = null; });
 
 // ------------------------ UTILITIES ------------------------
 
-// hover glow and border in unfiltered layer, under label
-function makeHoverShapes() {
-    const glow = document.createElementNS(SVG_NS, "rect");
-    glow.setAttribute("filter", "url(#subbox-glow)");
-    glow.style.fill = "#000";
-
-    const border = document.createElementNS(SVG_NS, "rect");
+// hover border in unfiltered layer, under label
+function makeHoverBorder() {
+    const border = document.createElementNS(SVG_NS, "path");
+    border.setAttribute("pathLength", 1);
     border.style.fill = "none";
     border.style.stroke = "var(--text)";
-    border.style.strokeWidth = "1";
-
-    for (const shape of [glow, border]) {
-        shape.style.opacity = 0;
-        liquidLabels.appendChild(shape);
-    }
-    return { glow: glow, border: border };
+    border.style.strokeWidth = SUBBOX_HOVER_BORDER;
+    border.style.strokeDasharray = "1 1";
+    border.style.strokeDashoffset = 1;
+    liquidLabels.appendChild(border);
+    return border;
 }
 
 // parent/finished subbox under the mouse
@@ -58,7 +54,7 @@ function shapeAt(point) {
 
 // ------------------------ FOR SUBCATS.JS ------------------------
 
-// fade hover in on the subbox
+// draw hover border around the subbox
 function updateHover(dt) {
     const hovered = hoveredShape();
     [liquidParent].concat(blobs).forEach(function (shape) {
@@ -77,20 +73,14 @@ function drawHovers() {
 
 // ------------------------ DRAWING ------------------------
 
-// hover glow, and border
+// hover border
 function drawHover(shape) {
-    setAttributes(shape.hoverShapes.glow, {
-        x: shape.x - shape.width / 2,
-        y: shape.y - shape.height / 2,
-        width:  shape.width,
-        height: shape.height
-    });
-    setAttributes(shape.hoverShapes.border, {
-        x: shape.x - shape.width / 2 - 0.5,
-        y: shape.y - shape.height / 2 - 0.5,
-        width:  shape.width + 1,
-        height: shape.height + 1
-    });
-    shape.hoverShapes.glow.style.opacity   = shape.hover;
-    shape.hoverShapes.border.style.opacity = shape.hover;
+    const out = 1 - SUBBOX_HOVER_BORDER / 2;
+    const left = shape.x - shape.width / 2 - out, right  = shape.x + shape.width / 2 + out;
+    const top  = shape.y - shape.height / 2 - out, bottom = shape.y + shape.height / 2 + out;
+    shape.hoverBorder.setAttribute("d", "M" + shape.x + "," + top + "H" + right + "V" + bottom + "H" + left + "V" + top + "Z");
+
+    const drawn = 1 - Math.pow(1 - shape.hover, 3); // fast start, slow end
+    shape.hoverBorder.style.strokeDashoffset = 1 - drawn;
+    shape.hoverBorder.style.opacity = shape.hover > 0 ? 1 : 0;
 }

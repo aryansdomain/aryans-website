@@ -46,7 +46,7 @@ snapInput.value = snapAngle;
 
 // shape
 sidesInput.value = bulgesOut.length;
-sidesInput.max   = MAX_SIDES;
+sidesInput.max = MAX_SIDES;
 shapeList.style.gap = SIDEBAR_PIECE_GAP + "px";
 drawSidebar();
 drawPreview();

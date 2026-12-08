@@ -52,26 +52,25 @@
     fill: var(--background);
     stroke: var(--box-border);
     stroke-width: 1;
-    transition: stroke var(--hover-time) var(--sharp);
-}
-.blog-box:hover .frame,
-.blog-box:focus-visible .frame {
-    stroke: var(--text);
 }
 
-/* glow on hover */
-.blog-box .glow {
-    opacity: 0;
-    transition: opacity var(--hover-time) var(--sharp);
+/* darker border drawn around on hover */
+.blog-box .hover-border {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: var(--hover-border);
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--hover-draw) var(--sharp);
 }
-.blog-box:hover .glow,
-.blog-box:focus-visible .glow {
-    opacity: 1;
+.blog-box:hover .hover-border,
+.blog-box:focus-visible .hover-border {
+    stroke-dashoffset: 0;
 }
 
 /* liquid filter */
 .blog-box.liquid .frame,
-.blog-box.liquid .glow {
+.blog-box.liquid .hover-border {
     visibility: hidden;
 }
 

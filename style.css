@@ -11,7 +11,6 @@
     --background: #FAFAFA;
     --text: #111;
     --box-border: rgba(0, 0, 0, 0.65);
-    --glow: rgba(0, 0, 0, 0.25);
     --dot: rgba(0, 0, 0, 0.55);
 
     /* intro */
@@ -24,7 +23,6 @@
     --text-color: #1a1a1b;
     --home-text: var(--text);
     --home-border: var(--box-border);
-    --home-glow: var(--glow);
     --title-top: clamp(8px, 4dvh, 40px); /* space between top of screen and topbar */
     --text-side: clamp(16px, 5vw, 32px); /* space between the sides of the screen and text */
 
@@ -33,7 +31,9 @@
 
     /* motion */
     --sharp: cubic-bezier(0.25, 1, 0.5, 1); /* fast start, long settle */
-    --hover-time: 250ms;                   /* hover glows and borders (same as SUBBOX_HOVER_TIME in hover.js) */
+    --hover-time: 250ms;                    /* hover colors and borders */
+    --hover-draw: 400ms;                    /* time a hover outline takes to draw around a box (same as SUBBOX_HOVER_TIME in hover.js) */
+    --hover-border: 1.5px;                  /* width of the border of a box when hovered (same as SUBBOX_HOVER_BORDER in hover.js) */
 }
 
 body {
@@ -158,12 +158,10 @@ body {
     white-space: nowrap;
     cursor: pointer;
     isolation: isolate;
-    transition: box-shadow var(--hover-time) var(--sharp);
 }
 .category:hover,
 .category:focus-visible {
     outline: none;
-    box-shadow: 0 0 12px var(--glow);
 }
 
 /* border of box and background */
@@ -174,14 +172,25 @@ body {
     z-index: -1;
     border: 1px solid var(--box-border);
     mask: conic-gradient(#000 var(--drawn), transparent 0);
-    transition: --drawn var(--box-draw) var(--sharp), border-color var(--hover-time) var(--sharp);
+    transition: --drawn var(--box-draw) var(--sharp);
 }
 #home.shown .category::before {
     --drawn: 360deg;
 }
-.category:hover::before,
-.category:focus-visible::before {
-    border-color: var(--text);
+
+/* darker border drawn around on hover */
+.category::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border: var(--hover-border) solid var(--text);
+    mask: conic-gradient(#000 var(--drawn), transparent 0);
+    transition: --drawn var(--hover-draw) var(--sharp);
+}
+.category:hover::after,
+.category:focus-visible::after {
+    --drawn: 360deg;
 }
 
 /* text of box */
@@ -198,11 +207,9 @@ body {
 /* ------------------------ LIQUID ------------------------ */
 
 .category.liquid::before,
+.category.liquid::after,
 .category.liquid span {
     visibility: hidden;
-}
-.category.liquid {
-    box-shadow: none !important;
 }
 
 /* liquid shapes for subcategories */
@@ -218,11 +225,6 @@ body {
 /* colors of liquid filter */
 #liquid-filter .liquid-fill {
     flood-color: var(--background);
-}
-
-/* hover glow around subboxes */
-#subbox-glow .glow-fill {
-    flood-color: var(--glow);
 }
 
 /* clicked subbox grows to edges of screen */
@@ -288,14 +290,26 @@ body {
     padding: 6px;
     border: 0;
     background: none;
-    color: rgba(0, 0, 0, 0.5);
     font: 20px / 1 var(--font-serif);
     cursor: pointer;
 }
 #replay:hover,
 #replay:focus-visible {
     outline: none;
-    color: var(--text);
+}
+#replay::before {
+    content: "";
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+    background: var(--text);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66L20 8.5M20 3.5v5h-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66L20 8.5M20 3.5v5h-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--hover-time) var(--sharp);
+}
+#replay:hover::before,
+#replay:focus-visible::before {
+    rotate: -30deg;
 }
 
 
@@ -335,52 +349,19 @@ body > #lens {
 }
 
 /* back button */
-@property --drift-phase { /* how far it goes in one drift loop */
-    syntax: "<number>";
-    inherits: false;
-    initial-value: 0;
-}
-@property --drift { /* how far it drifts */
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-@property --wind-up { /* how far right it goes before launching left */
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-@keyframes back-drift {
-    to { --drift-phase: 1; }
-}
 .back-button {
     display: block;
     width: fit-content;
     margin-left: clamp(8px, 3vw, 28px);
     padding: 0.5em 0.4em;
     font-size: clamp(15px, 4.2vw, 20px);
-
-    /* drifts in a figure eight like the subboxes, only when --drift isn't 0 */
-    translate:
-        calc(var(--wind-up) + sin(var(--drift-phase) * 1turn) * var(--drift))
-        calc(sin(var(--drift-phase) * 2turn) * var(--drift) / 2);
-    animation: back-drift 3800ms linear infinite; /* same as SUSPEND_PERIOD in blob.js */
-
-    transition: --drift 350ms var(--sharp), --wind-up 300ms var(--sharp);
+    transition: translate 300ms var(--sharp);
 }
-/* pull back and drift */
+/* move right */
 .back-button:hover,
 .back-button:focus-visible {
     outline: none;
-    --drift: 1.5px;
-    --wind-up: 4px;
-}
-/* launch left when clicked */
-.back-button.launching {
-    --drift: 0px;
-    --wind-up: -60px;
-    opacity: 0;
-    transition: --drift 250ms ease, --wind-up 250ms cubic-bezier(0.5, 0, 1, 0.5), opacity 150ms ease-in 100ms; /* same as LAUNCH_TIME in back.js */
+    translate: 4px 0;
 }
 
 /* arrow */

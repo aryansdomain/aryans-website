@@ -191,7 +191,7 @@ function spawnSubcats(parent, layout) {
         width: layout.box.width, height: layout.box.height,
         hover: 0,
         shape: makeSilhouette("rect"),
-        hoverShapes: makeHoverShapes(),
+        hoverBorder: makeHoverBorder(),
         text: makeLabel(parent.textContent.trim())
     };
     liquidParent.text.style.font = boxFont(parent, 1);
@@ -208,7 +208,7 @@ function spawnSubcats(parent, layout) {
             hover: 0,
 
             bodyShape: makeSilhouette("rect"),
-            hoverShapes: makeHoverShapes(),
+            hoverBorder: makeHoverBorder(),
             text: makeLabel(subbox.label)
         });
         blob.text.style.font = boxFont(parent, subbox.height / layout.box.height);

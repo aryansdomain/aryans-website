@@ -34,9 +34,8 @@ function openSubcat(blob) {
         height: blob.height * scale + 2
     };
 
-    // remove glow
-    blob.hoverShapes.glow.style.opacity   = 0;
-    blob.hoverShapes.border.style.opacity = 0;
+    // remove hover border
+    blob.hoverBorder.style.opacity = 0;
 
     openPage(from, blob.label, {
         font: blob.text.style.font,

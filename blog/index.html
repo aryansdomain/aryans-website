@@ -55,14 +55,6 @@
                     <feBlend in="dark" in2="base" mode="multiply" result="plain"/>
                     <feComposite id="liquid-split-mix" in="split" in2="plain" operator="arithmetic" k1="0" k2="0" k3="1" k4="0"/>
                 </filter>
-
-                <!-- hover glow around boxes -->
-                <filter id="subbox-glow" x="-100%" y="-100%" width="300%" height="300%">
-                    <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
-                    <feFlood class="glow-fill"/>
-                    <feComposite in2="blur" operator="in" result="glow"/>
-                    <feComposite in="glow" in2="SourceAlpha" operator="out"/>
-                </filter>
             </defs>
 
             <!-- chromatic aberration of each box -->

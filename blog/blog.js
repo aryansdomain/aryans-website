@@ -156,8 +156,8 @@ function makeBox(label, level, parent) {
         shown: level === 0,
 
         group: group,
-        glow:  svgElement("rect", group, { class: "glow", filter: "url(#subbox-glow)" }),
         frame: svgElement("rect", group, { class: "frame" }),
+        hoverBorder: svgElement("path", group, { class: "hover-border", pathLength: 1 }),
         text:  svgElement("text", group, {}),
         silhouette: null, // for liquid filter
         lens: null,       // chromatic aberration
@@ -222,7 +222,10 @@ function measureBox(box, size) {
 
     const rect = { x: -box.width / 2, y: -box.height / 2, width: box.width, height: box.height };
     setAttributes(box.frame, rect);
-    setAttributes(box.glow, rect);
+
+    // start hover border at top bidddle
+    const left = rect.x, right = rect.x + rect.width, top = rect.y, bottom = rect.y + rect.height;
+    box.hoverBorder.setAttribute("d", "M0," + top + "H" + right + "V" + bottom + "H" + left + "V" + top + "Z");
 }
 
 // line up row going out from parent's center
