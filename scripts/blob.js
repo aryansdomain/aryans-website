@@ -10,20 +10,9 @@ const RESHAPE_TIME    = 0.2; // fraction of extending or retracting time spent c
 
 const BLOB_SIZE = 1; // diameter of blob between box and subbox, compared to its subbox's height
 
-// SUSPENDING
-const SUSPEND_DRIFT = 3;   // how far subboxes drift while hanging there
-const SUSPEND_PERIOD = 3800; // time one drift loop takes
-
 
 
 // ------------------------ UTILITIES ------------------------
-
-// how far out a blob is
-function outAmount(blob) {
-    if (blob.phase === "retract" || blob.phase === "retracted") return 1 - smoothstep(Math.min(1, blob.retractProgress * 2));
-    if (blob.phase === "extend") return smoothstep(blob.progress);
-    return 1;
-}
 
 function smoothstep(u) {
     return u * u * (3 - 2 * u);
@@ -116,11 +105,7 @@ function makeBlob(origin, target) {
 
         phase: "extend", // extend -> settle -> extended -> retract -> retracted
         progress: 0, // how far along
-        liquidity: 0, // how "gooey" it is
-
-        // drift a little whiel suspended
-        driftPhase: Math.random() * Math.PI * 2,
-        driftPeriod: SUSPEND_PERIOD * (0.8 + Math.random() * 0.4)
+        liquidity: 0 // how "gooey" it is
     };
 }
 
@@ -138,7 +123,7 @@ function retractBlob(blob) {
 }
 
 // move blob, depending on what its phase is
-function stepBlob(blob, origin, parent, dt, time) {
+function stepBlob(blob, origin, parent, dt) {
     if (blob.phase === "extend") {
         blob.progress = Math.min(1, blob.progress + dt / EXTEND_TIME);
         blob.opacity = Math.max(0, Math.min(blob.opacity + dt / LABEL_TIME, 2 * blob.progress - 1)); // fade in label
@@ -157,16 +142,7 @@ function stepBlob(blob, origin, parent, dt, time) {
         if (blob.retractProgress === 1) blob.phase = "retracted";
     }
 
-    // control drift, not when retracting or retracted
     if (blob.phase === "retract" || blob.phase === "retracted")
         shapeBlob(blob, origin, parent, blob.from, blob.retractProgress, RETRACT_BLOB_AT - RESHAPE_TIME, RETRACT_BLOB_AT);
-    else {
-        shapeBlob(blob, origin, parent, finishedSubbox(blob), 1 - blob.progress, 1 - EXTEND_BOX_AT, 1 - EXTEND_BOX_AT + RESHAPE_TIME);
-
-        // drift
-        const drift = SUSPEND_DRIFT * outAmount(blob);
-        const angle = 2 * Math.PI * time / blob.driftPeriod + blob.driftPhase;
-        blob.x += Math.cos(angle) * drift;
-        blob.y += Math.sin(2 * angle) * drift / 2;
-    }
+    else shapeBlob(blob, origin, parent, finishedSubbox(blob), 1 - blob.progress, 1 - EXTEND_BOX_AT, 1 - EXTEND_BOX_AT + RESHAPE_TIME);
 }

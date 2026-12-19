@@ -152,7 +152,6 @@ function getBounds(rects) {
 // one blob per subcategory, each turning into a subbox
 let blobs = [];
 let liquidParent = null; // box the blobs come out of
-let liquidTime = 0;      // time since blobs came out
 
 
 
@@ -229,9 +228,8 @@ function updateSubcats(dt) {
     const origin = getBoxCenter(liquidParent.box, false);
     liquidParent.x = origin.x;
     liquidParent.y = origin.y;
-    liquidTime += dt;
 
-    blobs.forEach(function (blob) { stepBlob(blob, origin, liquidParent, dt, liquidTime); });
+    blobs.forEach(function (blob) { stepBlob(blob, origin, liquidParent, dt); });
 
     updateHover(dt);
 
@@ -270,7 +268,6 @@ function clearBlobs() {
     if (liquidParent !== null) liquidParent.box.classList.remove("liquid"); // draw box again
     blobs = [];
     liquidParent = null;
-    liquidTime = 0;
     home.style.cursor = "";
     liquidLabels.replaceChildren();
 }

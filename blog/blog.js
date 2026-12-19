@@ -66,7 +66,6 @@ let scroll = 0, scrollTarget = 0, scrollMax = 0;
 let turning = null; // is stuff turning?
 let family  = null; // box and its subboxes
 let steps   = [];   // what to do next
-let liquidTime = 0; // time since the page started, for drifting
 let resized = false;
 
 
@@ -389,7 +388,7 @@ function startFamily(parent, out, instant) {
         child.blob = makeBlob(origin, { x: child.homeX, y: child.homeY, width: child.width, height: child.height });
         if (instant) Object.assign(child.blob, { phase: "extended", progress: 1, opacity: 1 }); // already out
 
-        stepBlob(child.blob, origin, sceneSize(parent), 0, liquidTime);
+        stepBlob(child.blob, origin, sceneSize(parent), 0);
         child.angle = child.angleFrom = 0; // upright
         showBox(child, true);
     });
@@ -397,9 +396,8 @@ function startFamily(parent, out, instant) {
 
 // move every subbox that's out, and end the family once its subboxes have finished moving
 function updateBlobs(dt) {
-    liquidTime += dt;
     allBoxes.forEach(function (box) {
-        if (box.blob !== null) stepBlob(box.blob, boxSpot(box.parent), sceneSize(box.parent), dt, liquidTime);
+        if (box.blob !== null) stepBlob(box.blob, boxSpot(box.parent), sceneSize(box.parent), dt);
     });
 
     if (family !== null && family.parent.children.every(function (child) { return isSettled(child.blob); })) endFamily();
